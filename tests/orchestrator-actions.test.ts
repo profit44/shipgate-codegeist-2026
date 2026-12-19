@@ -20,6 +20,10 @@ vi.mock("@forge/api", () => ({
       requestJira: mockRequestJira,
       requestConfluence: mockRequestConfluence,
     }),
+    asUser: () => ({
+      requestJira: mockRequestJira,
+      requestConfluence: mockRequestConfluence,
+    }),
   },
   route: (strings: TemplateStringsArray, ...values: unknown[]) =>
     strings.reduce((acc, s, i) => acc + s + (values[i] !== undefined ? String(values[i]) : ""), ""),

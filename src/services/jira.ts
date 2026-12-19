@@ -302,14 +302,23 @@ export async function searchIssuesReferencingPage(
     : `text ~ "${pageId}"`;
   const jql = `statusCategory != Done AND ${textClause} ORDER BY updated DESC`;
 
-  const res = await api
-    .asApp()
-    .requestJira(
-      route`/rest/api/3/search/jql?jql=${jql}&maxResults=${maxIssues}&fields=summary,status,priority,assignee,created,updated`,
-      { headers: { Accept: "application/json" } }
-    );
+  let res: Awaited<ReturnType<ReturnType<typeof api.asApp>["requestJira"]>>;
+  try {
+    const path = route`/rest/api/3/search/jql?jql=${jql}&maxResults=${maxIssues}&fields=summary,status,priority,assignee,created,updated`;
+    res = await api.asApp().requestJira(path, { headers: { Accept: "application/json" } });
+    if (res.status === 401 || res.status === 403) {
+      // Cross-product call from a Confluence context can be rejected for the app; retry as the viewing user.
+      res = await api.asUser().requestJira(path, { headers: { Accept: "application/json" } });
+    }
+  } catch (err: any) {
+    console.warn("ShipGate: Jira lookup from Confluence context failed", String(err?.message ?? err).slice(0, 300));
+    return [];
+  }
 
-  if (!res.ok) return [];
+  if (!res.ok) {
+    console.warn("ShipGate: Jira lookup returned HTTP", res.status);
+    return [];
+  }
   const data = (await res.json()) as Record<string, any>;
   if (!Array.isArray(data.issues)) return [];
   return data.issues.map((i: any) => ({
