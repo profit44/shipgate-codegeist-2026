@@ -217,6 +217,9 @@ permissions:
     - read:jira-work
     - write:jira-work
     - read:confluence-content.all
+    - read:page:confluence
+    - read:blogpost:confluence
+    - read:content-details:confluence
     - read:confluence-space.summary
     - search:confluence
     - storage:app
