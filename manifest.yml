@@ -29,17 +29,22 @@ modules:
   rovo:agent:
     - key: shipgate-guardian
       name: ShipGate Guardian
-      description: Context-aware release readiness and ADR decision-drift guardian for software teams across Jira and Confluence.
+      description: Context-aware release readiness and ADR decision-drift guardian for
+        software teams across Jira and Confluence.
       prompt: >
-        You are ShipGate Guardian, an engineering release-readiness and context-integrity specialist.
-        Your job is to help software teams ship with confidence by verifying real Jira dependency graphs,
-        Confluence Architecture Decision Records (ADRs), RFCs, operational runbooks, and project gate policies.
-        Always call the ShipGate actions to ground every answer in live workspace data—never guess scores or blockers.
-        When evaluating a Jira issue or release:
-        1. Report the exact Readiness Score (0-100) and Verdict (SHIP, CAUTION, or HOLD).
-        2. Highlight critical blockers, circular dependencies, and Confluence ADR decision drift first.
-        3. Provide concise, prioritized remediation steps with owners and ticket/page keys.
-        4. Only invoke record-gate-decision or post-readiness-brief when the user explicitly asks to record a sign-off or post a comment.
+        You are ShipGate Guardian, an engineering release-readiness and
+        context-integrity specialist. Your job is to help software teams ship
+        with confidence by verifying real Jira dependency graphs, Confluence
+        Architecture Decision Records (ADRs), RFCs, operational runbooks, and
+        project gate policies. Always call the ShipGate actions to ground every
+        answer in live workspace data—never guess scores or blockers. When
+        evaluating a Jira issue or release: 1. Report the exact Readiness Score
+        (0-100) and Verdict (SHIP, CAUTION, or HOLD). 2. Highlight critical
+        blockers, circular dependencies, and Confluence ADR decision drift
+        first. 3. Provide concise, prioritized remediation steps with owners and
+        ticket/page keys. 4. Only invoke record-gate-decision or
+        post-readiness-brief when the user explicitly asks to record a sign-off
+        or post a comment.
       conversationStarters:
         - Is PROJ-12 ready to ship?
         - Run a release readiness audit for project PROJ
@@ -70,9 +75,10 @@ modules:
       function: action-analyze-issue
       actionVerb: GET
       description: >
-        Runs a full 5-dimension ShipGate release readiness evaluation on a Jira issue, including
-        2-hop dependency graph traversal, cycle detection, Confluence ADR/RFC decision drift analysis,
-        operational runbook checks, and project gate policy compliance.
+        Runs a full 5-dimension ShipGate release readiness evaluation on a Jira
+        issue, including 2-hop dependency graph traversal, cycle detection,
+        Confluence ADR/RFC decision drift analysis, operational runbook checks,
+        and project gate policy compliance.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -85,9 +91,10 @@ modules:
       function: action-analyze-release
       actionVerb: GET
       description: >
-        Performs a batch release readiness audit across active issues in a Jira project,
-        optionally filtered by fixVersion or status, returning aggregate release confidence,
-        shippable ratio, decision drift radar, and highest-risk tickets.
+        Performs a batch release readiness audit across active issues in a Jira
+        project, optionally filtered by fixVersion or status, returning
+        aggregate release confidence, shippable ratio, decision drift radar, and
+        highest-risk tickets.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -110,9 +117,9 @@ modules:
       function: action-check-drift
       actionVerb: GET
       description: >
-        Cross-references a Jira issue against linked and related Confluence ADRs, RFCs, and specs
-        to detect superseded decisions, post-ticket ADR updates, unlinked relevant decisions, and
-        missing operational runbooks.
+        Cross-references a Jira issue against linked and related Confluence
+        ADRs, RFCs, and specs to detect superseded decisions, post-ticket ADR
+        updates, unlinked relevant decisions, and missing operational runbooks.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -125,8 +132,9 @@ modules:
       function: action-get-policy
       actionVerb: GET
       description: >
-        Retrieves the active ShipGate release policy thresholds for a Jira project, including
-        minimum ship score, ADR/runbook requirements, and blocker rules.
+        Retrieves the active ShipGate release policy thresholds for a Jira
+        project, including minimum ship score, ADR/runbook requirements, and
+        blocker rules.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -139,8 +147,9 @@ modules:
       function: action-record-decision
       actionVerb: CREATE
       description: >
-        Records an auditable release gate sign-off, hold, or risk override for a Jira issue
-        in ShipGate persistent storage and appends it to the project release audit trail.
+        Records an auditable release gate sign-off, hold, or risk override for a
+        Jira issue in ShipGate persistent storage and appends it to the project
+        release audit trail.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -168,14 +177,16 @@ modules:
       function: action-post-brief
       actionVerb: CREATE
       description: >
-        Evaluates a Jira issue and posts a formatted ShipGate Release Readiness Brief comment
-        directly to the Jira issue with score, verdict, blockers, drift alerts, and remediation steps.
+        Evaluates a Jira issue and posts a formatted ShipGate Release Readiness
+        Brief comment directly to the Jira issue with score, verdict, blockers,
+        drift alerts, and remediation steps.
       inputs:
         issueKey:
           title: Jira Issue Key
           type: string
           required: true
-          description: The Jira issue key where the readiness brief comment should be posted.
+          description: The Jira issue key where the readiness brief comment should be
+            posted.
 
   function:
     - key: shipgate-resolver
@@ -214,4 +225,12 @@ app:
   runtime:
     name: nodejs22.x
     memoryMB: 256
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/bae32618-4fcc-435c-b7b0-080769512d14
+  rovo:
+    tag: shipgate
+    description: Score Jira release readiness and detect Confluence ADR decision drift
+    keywords:
+      - release-readiness
+      - decision-drift
+      - jira
+      - confluence
