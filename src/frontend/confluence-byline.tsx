@@ -58,7 +58,7 @@ const App = () => {
       <Stack space="space.050">
         <Heading as="h3">ShipGate Decision Impact</Heading>
         <Inline space="space.100" alignBlock="center">
-          <Lozenge appearance="inprogress">{impact.kind}</Lozenge>
+          <Lozenge appearance="inprogress">{impact.kind === "OTHER" ? "PAGE" : impact.kind}</Lozenge>
           {impact.adrStatus !== "UNKNOWN" && (
             <Lozenge
               appearance={
@@ -73,7 +73,7 @@ const App = () => {
             </Lozenge>
           )}
           <Badge appearance={impact.driftedIssueCount > 0 ? "important" : "default"}>
-            {impact.driftedIssueCount} drifted
+            {`${impact.driftedIssueCount} drifted`}
           </Badge>
         </Inline>
         <Text>
